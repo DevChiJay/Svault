@@ -9,16 +9,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
-import SearchBar from '@/components/shared/SearchBar'
+import SearchBar, { type SearchBarProps } from '@/components/shared/SearchBar'
 import { useUser, useLogout } from '@/hooks/useAuth'
 
 interface NavbarProps {
   onMenuClick: () => void
   onNewPassword?: () => void
-  onSearch?: (query: string, searchType: 'website' | 'email') => void
+  search?: SearchBarProps
 }
 
-export default function Navbar({ onMenuClick, onNewPassword, onSearch }: NavbarProps) {
+export default function Navbar({ onMenuClick, onNewPassword, search }: NavbarProps) {
   const user = useUser()
   const logout = useLogout()
 
@@ -51,7 +51,7 @@ export default function Navbar({ onMenuClick, onNewPassword, onSearch }: NavbarP
 
         {/* Center: Search Bar */}
         <div className="flex-1 max-w-2xl mx-2 sm:mx-4 hidden md:block">
-          <SearchBar onSearch={onSearch} />
+          {search && <SearchBar {...search} />}
         </div>
 
         {/* Right: New Password Button + User Menu */}

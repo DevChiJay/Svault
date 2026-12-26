@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Search, X } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -9,24 +9,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { useDebounce } from '@/hooks/useDebounce'
 
-interface SearchBarProps {
-  onSearch?: (query: string, searchType: 'website' | 'email') => void
+export interface SearchBarProps {
+  query: string
+  searchType: 'website' | 'email'
+  onQueryChange: (query: string) => void
+  onSearchTypeChange: (searchType: 'website' | 'email') => void
 }
 
-export default function SearchBar({ onSearch }: SearchBarProps) {
-  const [searchQuery, setSearchQuery] = useState('')
-  const [searchType, setSearchType] = useState<'website' | 'email'>('website')
-  const debouncedQuery = useDebounce(searchQuery, 500)
+export default function SearchBar({ query, searchType, onQueryChange, onSearchTypeChange }: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null)
-
-  // Trigger search when debounced query changes
-  useEffect(() => {
-    if (onSearch) {
-      onSearch(debouncedQuery, searchType)
-    }
-  }, [debouncedQuery, searchType, onSearch])
 
   // Keyboard shortcut: Ctrl/Cmd + K to focus search
   useEffect(() => {
@@ -41,13 +33,6 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  const handleClear = () => {
-    setSearchQuery('')
-    if (onSearch) {
-      onSearch('', searchType)
-    }
-  }
-
   return (
     <div className="flex items-center gap-2 w-full">
       {/* Search Input */}
@@ -57,15 +42,15 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
           ref={inputRef}
           type="text"
           placeholder={`Search by ${searchType}... (Ctrl+K)`}
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
+          value={query}
+          onChange={(e) => onQueryChange(e.target.value)}
           className="pl-10 pr-10"
         />
-        {searchQuery && (
+        {query && (
           <Button
             variant="ghost"
             size="icon"
-            onClick={handleClear}
+            onClick={() => onQueryChange('')}
             className="absolute right-1 top-1/2 transform -translate-y-1/2 h-7 w-7"
           >
             <X className="h-4 w-4" />
@@ -74,7 +59,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
       </div>
 
       {/* Search Type Selector */}
-      <Select value={searchType} onValueChange={(value: 'website' | 'email') => setSearchType(value)}>
+      <Select value={searchType} onValueChange={(value: 'website' | 'email') => onSearchTypeChange(value)}>
         <SelectTrigger className="w-[140px]">
           <SelectValue />
         </SelectTrigger>

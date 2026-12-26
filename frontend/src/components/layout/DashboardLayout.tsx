@@ -1,18 +1,19 @@
 import { useState } from 'react'
 import Navbar from './Navbar'
 import Sidebar from './Sidebar'
+import type { SearchBarProps } from '@/components/shared/SearchBar'
 
 interface DashboardLayoutProps {
   children: React.ReactNode
   onNewPassword?: () => void
-  onSearch?: (query: string, searchType: 'website' | 'email') => void
+  search?: SearchBarProps
   totalPasswords?: number
 }
 
 export default function DashboardLayout({ 
   children, 
   onNewPassword, 
-  onSearch,
+  search,
   totalPasswords 
 }: DashboardLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false) // Start closed on mobile
@@ -34,7 +35,7 @@ export default function DashboardLayout({
         <Navbar 
           onMenuClick={() => setSidebarOpen(!sidebarOpen)} 
           onNewPassword={onNewPassword}
-          onSearch={onSearch}
+          search={search}
         />
 
         {/* Page Content */}
