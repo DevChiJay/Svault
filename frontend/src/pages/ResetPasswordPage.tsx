@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/errors'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
@@ -51,7 +52,7 @@ export default function ResetPasswordPage() {
         navigate('/login')
       }, 2000)
     } catch (error: unknown) {
-      const errorMessage = (error as { response?: { data?: { detail?: string } } })?.response?.data?.detail || 'Failed to reset password. Link may be expired.'
+      const errorMessage = getErrorMessage(error, 'Failed to reset password. Link may be expired.')
       toast.error(errorMessage)
     } finally {
       setIsLoading(false)

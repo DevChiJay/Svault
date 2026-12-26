@@ -57,9 +57,9 @@ export default function Pagination({
   const endItem = Math.min(currentPage * pageSize, totalItems)
 
   return (
-    <div className="flex items-center justify-between px-2 py-4">
+    <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3 px-2 py-4">
       {/* Left: Items info and page size selector */}
-      <div className="flex items-center gap-6">
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
         <div className="text-sm text-gray-700">
           Showing <span className="font-medium">{startItem}</span> to{' '}
           <span className="font-medium">{endItem}</span> of{' '}
@@ -88,6 +88,7 @@ export default function Pagination({
           variant="outline"
           size="icon"
           onClick={() => onPageChange(1)}
+          aria-label="First page"
           disabled={currentPage === 1}
         >
           <ChevronsLeft className="h-4 w-4" />
@@ -98,15 +99,21 @@ export default function Pagination({
           variant="outline"
           size="icon"
           onClick={() => onPageChange(currentPage - 1)}
+          aria-label="Previous page"
           disabled={currentPage === 1}
         >
           <ChevronLeft className="h-4 w-4" />
         </Button>
 
+        {/* Small screens have no room for numbered buttons */}
+        <span className="px-2 text-sm text-gray-700 sm:hidden">
+          {currentPage} / {totalPages}
+        </span>
+
         {/* Page numbers */}
         {generatePageNumbers().map((page, index) =>
           page === '...' ? (
-            <span key={`ellipsis-${index}`} className="px-2 text-gray-500">
+            <span key={`ellipsis-${index}`} className="hidden sm:inline px-2 text-gray-500">
               ...
             </span>
           ) : (
@@ -115,7 +122,7 @@ export default function Pagination({
               variant={currentPage === page ? 'default' : 'outline'}
               size="icon"
               onClick={() => onPageChange(page as number)}
-              className={currentPage === page ? 'bg-primary-600 text-white' : ''}
+              className={currentPage === page ? 'hidden sm:inline-flex bg-primary-600 text-white' : 'hidden sm:inline-flex'}
             >
               {page}
             </Button>
@@ -127,6 +134,7 @@ export default function Pagination({
           variant="outline"
           size="icon"
           onClick={() => onPageChange(currentPage + 1)}
+          aria-label="Next page"
           disabled={currentPage === totalPages}
         >
           <ChevronRight className="h-4 w-4" />
@@ -137,6 +145,7 @@ export default function Pagination({
           variant="outline"
           size="icon"
           onClick={() => onPageChange(totalPages)}
+          aria-label="Last page"
           disabled={currentPage === totalPages}
         >
           <ChevronsRight className="h-4 w-4" />
