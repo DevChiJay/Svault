@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import ResendVerificationAlert from '@/components/auth/ResendVerificationAlert'
 import { useLogin, useIsAuthenticated } from '@/hooks/useAuth'
+import { getErrorMessage } from '@/lib/errors'
 import { loginSchema, type LoginFormData } from '@/schemas/auth.schema'
 
 export default function LoginPage() {
@@ -41,7 +42,7 @@ export default function LoginPage() {
   // Check for verification error
   useEffect(() => {
     if (login.isError && login.error) {
-      const errorMessage = (login.error as any)?.response?.data?.detail || ''
+      const errorMessage = getErrorMessage(login.error, '')
       if (errorMessage.toLowerCase().includes('verify')) {
         setShowVerificationAlert(true)
         setEmailForVerification(email)

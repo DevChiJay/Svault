@@ -16,6 +16,7 @@ import type {
   PasswordGeneratorOptions,
 } from '@/types'
 import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/errors'
 
 // Query Keys
 export const entriesKeys = {
@@ -87,8 +88,7 @@ export const useCreateEntry = () => {
       toast.success('Password entry created successfully!')
     },
     onError: (error: unknown) => {
-      const err = error as { response?: { data?: { detail?: string } } }
-      toast.error(err.response?.data?.detail || 'Failed to create password entry')
+      toast.error(getErrorMessage(error, 'Failed to create password entry'))
     },
   })
 }
@@ -108,8 +108,7 @@ export const useUpdateEntry = () => {
       toast.success('Password entry updated successfully!')
     },
     onError: (error: unknown) => {
-      const err = error as { response?: { data?: { detail?: string } } }
-      toast.error(err.response?.data?.detail || 'Failed to update password entry')
+      toast.error(getErrorMessage(error, 'Failed to update password entry'))
     },
   })
 }
@@ -127,8 +126,7 @@ export const useDeleteEntry = () => {
       toast.success('Password entry deleted successfully!')
     },
     onError: (error: unknown) => {
-      const err = error as { response?: { data?: { detail?: string } } }
-      toast.error(err.response?.data?.detail || 'Failed to delete password entry')
+      toast.error(getErrorMessage(error, 'Failed to delete password entry'))
     },
   })
 }
@@ -140,8 +138,7 @@ export const useRevealPassword = () => {
   return useMutation({
     mutationFn: (id: string) => revealPassword(id),
     onError: (error: unknown) => {
-      const err = error as { response?: { data?: { detail?: string } } }
-      toast.error(err.response?.data?.detail || 'Failed to reveal password')
+      toast.error(getErrorMessage(error, 'Failed to reveal password'))
     },
   })
 }
@@ -153,8 +150,7 @@ export const useGeneratePassword = () => {
   return useMutation({
     mutationFn: (options?: PasswordGeneratorOptions) => generatePassword(options),
     onError: (error: unknown) => {
-      const err = error as { response?: { data?: { detail?: string } } }
-      toast.error(err.response?.data?.detail || 'Failed to generate password')
+      toast.error(getErrorMessage(error, 'Failed to generate password'))
     },
   })
 }

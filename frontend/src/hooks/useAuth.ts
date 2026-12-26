@@ -3,11 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import * as authApi from '@/api/auth'
 import { useAuthStore } from '@/stores/authStore'
+import { getErrorMessage } from '@/lib/errors'
 import type { LoginRequest, RegisterRequest } from '@/types'
-
-interface ApiError {
-  message?: string
-}
 
 /**
  * Hook for login mutation
@@ -36,8 +33,8 @@ export const useLogin = () => {
         toast.error('Failed to fetch user data')
       }
     },
-    onError: (error: any) => {
-      const errorMessage = error?.response?.data?.detail || error?.message || 'Invalid email or password'
+    onError: (error: unknown) => {
+      const errorMessage = getErrorMessage(error, 'Invalid email or password')
       
       // Check if it's an email verification error
       if (errorMessage.toLowerCase().includes('verify')) {
@@ -70,9 +67,9 @@ export const useRegister = () => {
       // Don't auto-login - user needs to verify email first
       navigate('/login')
     },
-    onError: (error: ApiError) => {
+    onError: (error: unknown) => {
       toast.error('Registration failed', {
-        description: error.message || 'Please try again',
+        description: getErrorMessage(error, 'Please try again'),
       })
     },
   })

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
+import { getErrorMessage } from '@/lib/errors'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Loader2, CheckCircle2, XCircle, Mail } from 'lucide-react'
@@ -34,7 +35,7 @@ export default function VerifyEmailPage() {
           navigate('/login')
         }, 3000)
       } catch (error: unknown) {
-        const errorMsg = (error as { response?: { data?: { detail?: string } } })?.response?.data?.detail || 'Failed to verify email. Link may be expired or invalid.'
+        const errorMsg = getErrorMessage(error, 'Failed to verify email. Link may be expired or invalid.')
         setError(errorMsg)
         toast.error(errorMsg)
       } finally {
