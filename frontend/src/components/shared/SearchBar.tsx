@@ -45,12 +45,14 @@ export default function SearchBar({ query, searchType, onQueryChange, onSearchTy
           value={query}
           onChange={(e) => onQueryChange(e.target.value)}
           className="pl-10 pr-10"
+          aria-label="Search entries"
         />
         {query && (
           <Button
             variant="ghost"
             size="icon"
             onClick={() => onQueryChange('')}
+            aria-label="Clear search"
             className="absolute right-1 top-1/2 transform -translate-y-1/2 h-7 w-7"
           >
             <X className="h-4 w-4" />
@@ -60,7 +62,7 @@ export default function SearchBar({ query, searchType, onQueryChange, onSearchTy
 
       {/* Search Type Selector */}
       <Select value={searchType} onValueChange={(value: 'website' | 'email') => onSearchTypeChange(value)}>
-        <SelectTrigger className="w-[140px]">
+        <SelectTrigger className="w-28 sm:w-[140px]" aria-label="Search by">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

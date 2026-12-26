@@ -18,6 +18,7 @@ import { useDebounce } from '@/hooks/useDebounce'
 import { formatDistanceToNow } from 'date-fns'
 import { copyToClipboard } from '@/lib/clipboard'
 import Pagination from '@/components/shared/Pagination'
+import EntryCards from '@/components/entries/EntryCards'
 import CreateEntryModal from '@/components/entries/CreateEntryModal'
 import EditEntryModal from '@/components/entries/EditEntryModal'
 import RevealPasswordModal from '@/components/entries/RevealPasswordModal'
@@ -168,7 +169,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Password Entries Table */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="@container bg-white rounded-lg shadow-sm border border-gray-200">
           {activeQuery.isLoading ? (
             <div className="p-6 space-y-4">
               {[...Array(5)].map((_, i) => (
@@ -224,7 +225,16 @@ export default function DashboardPage() {
               )}
             </div>
           ) : (
-            <div className="overflow-x-auto -mx-4 sm:mx-0">
+            <>
+            <EntryCards
+              className="@4xl:hidden"
+              entries={activeQuery.data.entries}
+              onCopyUsername={handleCopyUsername}
+              onReveal={handleReveal}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+            />
+            <div className="hidden @4xl:block overflow-x-auto">
               <div className="inline-block min-w-full align-middle">
                 <div className="overflow-hidden border border-gray-200 sm:rounded-lg">
                   <Table>
@@ -255,7 +265,7 @@ export default function DashboardPage() {
                             <ExternalLink className="h-3 w-3 flex-shrink-0" />
                           </a>
                         ) : (
-                          <span className="text-sm text-gray-400">No URL</span>
+                          <span className="text-sm text-gray-500">No URL</span>
                         )}
                       </div>
                     </TableCell>
@@ -315,6 +325,7 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
+            </>
           )}
         </div>
 
